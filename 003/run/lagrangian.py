@@ -1,8 +1,10 @@
 from typing import List
-
 import sympy as sp
 from sympy.physics.mechanics import LagrangesMethod, dynamicsymbols
 from sympy.printing.c import ccode
+import os
+
+
 
 class LagrangianToC:
     vectorType: str = "float"
@@ -171,3 +173,18 @@ if __name__ == "__main__":
 
     gen2 = LagrangianToC(L_dp, [q1, q2])
     print(gen2.generate_c_function("double_pendulum_step",collapse_constants=False))
+
+    # przyklad 3 wahadlo sferyczne (projekt)
+    theta = dynamicsymbols('theta')
+    phi =  dynamicsymbols('phi')
+    m, g, l = sp.symbols('m g l')
+    x = l * sp.sin(theta) * sp.cos(phi)
+    y = l * sp.sin(theta) * sp.sin(phi)
+    z = -l * sp.cos(theta)
+    v = x.diff(dynamicsymbols._t)**2 + y.diff(dynamicsymbols._t)**2 + z.diff(dynamicsymbols._t)**2
+    T = sp.Rational(1, 2) * m * v
+    V = m * g * z 
+    L = T - V
+    L = L.subs({m: 1.0, g: 9.81, l: 1.0})
+    generator = LagrangianToC(L, [theta,phi])
+    print(generator.generate_c_function("wahadlo_sferyczne",collapse_constants=False))
