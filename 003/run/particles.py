@@ -25,7 +25,6 @@ L = T - V
 L = L.subs({m: 1.0, g: 9.81, l: 1.0})
 generator = LagrangianToC(L, [theta,phi])
 kod_c = generator.generate_c_function("wahadlo_sferyczne",collapse_constants=False)
-# "Add a function" -> Zapisujemy wygenerowaną funkcję do pliku
 with open("../solver/rownania_ruchu.c", "w") as f:
     f.write("#include <math.h>\n\n" + kod_c)
 # === CONSTANTS ===
